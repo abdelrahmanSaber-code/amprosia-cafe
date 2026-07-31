@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Ambrosia New York — Chelsea Coffee & Pastries</title>
+
+<!-- Google Fonts: Fraunces (headlines), Karla (body text), Space Mono (labels/prices) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Karla:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- All page styling lives in styles.css, kept in the same folder as this file -->
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- =====================================================================
+     STICKY NAV BAR
+     Logo mark on the left, jump-links to each section on the right
+     (links only appear on tablet/desktop widths, see styles.css).
+     ===================================================================== -->
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-mark">Ambrosia<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#visit">Visit</a></li>
+      <li><a href="#events">Events</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- =====================================================================
+     HERO SECTION
+     Big intro banner: decorative window-pane/sunbeam graphic, an
+     animated coffee-cup + steam icon, headline, subtext, and two
+     call-to-action buttons that jump down to Menu / Visit.
+     ===================================================================== -->
+<section class="hero">
+
+  <!-- Decorative background graphic only — hidden from screen readers -->
+  <div class="window-panes">
+    <div class="pane-grid">
+      <div></div><div></div><div></div>
+      <div></div><div></div><div></div>
+      <div></div><div></div><div></div>
+      <div></div><div></div><div></div>
+    </div>
+    <div class="sunbeam"></div>
+  </div>
+
+  <div class="wrap hero-inner">
+    <!-- Small label line: animated cup icon + address -->
+    <span class="eyebrow">
+      <span class="cup-steam" aria-hidden="true">
+        <svg viewBox="0 0 40 40">
+          <path class="steam-wisp w1" d="M14 16 C 12 12, 16 10, 14 6" stroke="#A8542F" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <path class="steam-wisp w2" d="M20 16 C 18 12, 22 10, 20 6" stroke="#C99A3E" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <path class="steam-wisp w3" d="M26 16 C 24 12, 28 10, 26 6" stroke="#5B6B4F" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <path d="M9 18 h22 v6 a11 11 0 0 1 -22 0 z" fill="none" stroke="#2B2118" stroke-width="1.6"/>
+          <path d="M31 20 h4 a4 4 0 0 1 0 8 h-4" fill="none" stroke="#2B2118" stroke-width="1.6"/>
+        </svg>
+      </span>
+      465 W 23rd St · Chelsea, New York
+    </span>
+
+    <h1 class="hero-title">A slow pour of <em>light</em>, just off the High Line.</h1>
+    <p class="hero-sub">Cafe Ambrosia is a small, plant-filled room on West 23rd Street where the coffee is unhurried, the pastries are made in-house, and the afternoon has nowhere else to be.</p>
+
+    <div class="hero-ctas">
+      <a class="btn btn-solid" href="#menu">See the menu</a>
+      <a class="btn btn-outline" href="#visit">Find us</a>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     ABOUT SECTION
+     Two columns: a decorative visual standing in for an interior
+     photo (swap for a real photo later) + the cafe's story copy.
+     ===================================================================== -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+
+    <!-- Decorative "window + plant" panel — replace with a real photo when available -->
+    <div class="about-visual">
+      <div class="panes"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      <div class="leaf"></div>
+    </div>
+
+    <div class="about-copy">
+      <p>Every table here sits under the same wall of glass, so the room changes with the day &mdash; bright and quiet in the morning, low and golden by five.</p>
+      <p>Cafe Ambrosia was opened by Hyun, who wanted a neighborhood room more than a storefront: a place with bookshelves and green things growing, where a single cup of coffee is a fine reason to stay for an hour. Everything on the pastry counter is made in-house, and the drinks list leans toward the unusual &mdash; a tiramisu latte, a honey latte, a matcha that people come back for.</p>
+      <p>We're two minutes from the High Line and a short walk from Chelsea Piers and the Hudson River Greenway &mdash; close enough for a pre-walk coffee, or a slow reset after one.</p>
+      <div class="signature-line">— Hyun &amp; the Ambrosia counter</div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     MENU SECTION
+     Filter tabs + the full menu grid. Each .menu-item card carries a
+     data-category attribute (coffee / lattes / tea / pastries / bites)
+     that script.js reads to show/hide cards when a tab is clicked.
+     The "reveal" class on the heading and each card triggers the
+     fade/rise-in animation as you scroll to this section.
+     ===================================================================== -->
+<section class="menu" id="menu">
+  <div class="wrap">
+
+    <div class="section-head reveal">
+      <span class="section-label">The full menu</span>
+      <h2 class="section-title">Everything on the counter</h2>
+      <p class="section-desc">Espresso and specialty drinks, tea, and a rotating pastry &amp; bites case — made in-house, in small batches.</p>
+    </div>
+
+    <!-- Filter tabs: data-filter values must match a .menu-item's data-category to work -->
+    <div class="menu-tabs" role="tablist" aria-label="Filter menu by category">
+      <button class="menu-tab active" data-filter="all" type="button">All</button>
+      <button class="menu-tab" data-filter="coffee" type="button">Coffee</button>
+      <button class="menu-tab" data-filter="lattes" type="button">Specialty Lattes</button>
+      <button class="menu-tab" data-filter="tea" type="button">Tea &amp; Matcha</button>
+      <button class="menu-tab" data-filter="pastries" type="button">Pastries</button>
+      <button class="menu-tab" data-filter="bites" type="button">Light Bites</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+
+      <!-- Coffee -->
+      <div class="menu-item reveal" data-category="coffee">
+        <div class="menu-item-top"><span class="menu-item-name">Espresso</span><span class="menu-item-price">$3.75</span></div>
+        <div class="menu-item-desc">A short, dark pull. Ask for it as a doppio if you need the extra push.</div>
+      </div>
+      <div class="menu-item reveal" data-category="coffee">
+        <div class="menu-item-top"><span class="menu-item-name">Americano</span><span class="menu-item-price">$4.50</span></div>
+        <div class="menu-item-desc">Espresso lengthened with hot water. Clean and no-nonsense.</div>
+      </div>
+      <div class="menu-item reveal" data-category="coffee">
+        <div class="menu-item-top"><span class="menu-item-name">Cappuccino</span><span class="menu-item-price">$5.25</span></div>
+        <div class="menu-item-desc">Equal parts espresso, steamed milk, and foam. A morning classic.</div>
+      </div>
+      <div class="menu-item reveal" data-category="coffee">
+        <div class="menu-item-top"><span class="menu-item-name">Flat White</span><span class="menu-item-price">$5.50</span></div>
+        <div class="menu-item-desc">Ristretto shots, microfoam, no fuss. Small cup, big flavor.</div>
+      </div>
+      <div class="menu-item reveal" data-category="coffee">
+        <div class="menu-item-top"><span class="menu-item-name">Cold Brew</span><span class="menu-item-price">$5.00</span></div>
+        <div class="menu-item-desc">Steeped 18 hours, served over ice. Strong, smooth, no dilution tricks.</div>
+      </div>
+
+      <!-- Specialty Lattes -->
+      <div class="menu-item reveal" data-category="lattes">
+        <div class="menu-item-top"><span class="menu-item-name">Tiramisu Latte</span><span class="menu-item-price">$8.50</span></div>
+        <div class="menu-item-desc">Espresso, cocoa, and a cookie crumble on top — the one regulars order for a friend before they've tried it themselves.</div>
+      </div>
+      <div class="menu-item reveal" data-category="lattes">
+        <div class="menu-item-top"><span class="menu-item-name">Honey Latte</span><span class="menu-item-price">$6.50</span></div>
+        <div class="menu-item-desc">Steamed milk, a thread of honey, house espresso. Quietly one of the best things we make.</div>
+      </div>
+      <div class="menu-item reveal" data-category="lattes">
+        <div class="menu-item-top"><span class="menu-item-name">Lavender Latte</span><span class="menu-item-price">$6.75</span></div>
+        <div class="menu-item-desc">Floral and gentle, softened with steamed milk. A slow-afternoon order.</div>
+      </div>
+      <div class="menu-item reveal" data-category="lattes">
+        <div class="menu-item-top"><span class="menu-item-name">Golden Turmeric Latte</span><span class="menu-item-price">$6.25</span></div>
+        <div class="menu-item-desc">Turmeric, ginger, and a little black pepper, steamed with oat milk.</div>
+      </div>
+
+      <!-- Tea & Matcha -->
+      <div class="menu-item reveal" data-category="tea">
+        <div class="menu-item-top"><span class="menu-item-name">Matcha Latte</span><span class="menu-item-price">$6.75</span></div>
+        <div class="menu-item-desc">Whisked to order, hot or iced. Ask for it light if you like it more milk than matcha.</div>
+      </div>
+      <div class="menu-item reveal" data-category="tea">
+        <div class="menu-item-top"><span class="menu-item-name">Chai Latte</span><span class="menu-item-price">$5.75</span></div>
+        <div class="menu-item-desc">House-spiced chai concentrate, steamed with your milk of choice.</div>
+      </div>
+      <div class="menu-item reveal" data-category="tea">
+        <div class="menu-item-top"><span class="menu-item-name">Loose-Leaf Tea</span><span class="menu-item-price">$4.25</span></div>
+        <div class="menu-item-desc">A short rotating list — ask the counter what's brewing today.</div>
+      </div>
+
+      <!-- Pastries -->
+      <div class="menu-item reveal" data-category="pastries">
+        <div class="menu-item-top"><span class="menu-item-name">Pistachio Croissant</span><span class="menu-item-price">$6.00</span></div>
+        <div class="menu-item-desc">Laminated in-house, filled with pistachio cream. Baked in small batches, so it does sell out.</div>
+      </div>
+      <div class="menu-item reveal" data-category="pastries">
+        <div class="menu-item-top"><span class="menu-item-name">Cardamom Bun</span><span class="menu-item-price">$5.50</span></div>
+        <div class="menu-item-desc">Soft, lightly spiced, and better with a second one than most people expect.</div>
+      </div>
+      <div class="menu-item reveal" data-category="pastries">
+        <div class="menu-item-top"><span class="menu-item-name">Plain Croissant</span><span class="menu-item-price">$4.50</span></div>
+        <div class="menu-item-desc">All butter, baked fresh each morning. Simple, and hard to beat.</div>
+      </div>
+      <div class="menu-item reveal" data-category="pastries">
+        <div class="menu-item-top"><span class="menu-item-name">Pistachio Slice</span><span class="menu-item-price">$5.50</span></div>
+        <div class="menu-item-desc">A dense, nutty afternoon slice. Pairs well with the cold brew.</div>
+      </div>
+      <div class="menu-item reveal" data-category="pastries">
+        <div class="menu-item-top"><span class="menu-item-name">Banana Bread</span><span class="menu-item-price">$4.75</span></div>
+        <div class="menu-item-desc">Moist, lightly caramelized on top. A quiet counter favorite.</div>
+      </div>
+
+      <!-- Light Bites -->
+      <div class="menu-item reveal" data-category="bites">
+        <div class="menu-item-top"><span class="menu-item-name">Avocado Toast</span><span class="menu-item-price">$9.00</span></div>
+        <div class="menu-item-desc">Smashed avocado, pickled onion, a sunny-side egg, on toasted sourdough.</div>
+      </div>
+      <div class="menu-item reveal" data-category="bites">
+        <div class="menu-item-top"><span class="menu-item-name">Quiche of the Day</span><span class="menu-item-price">$8.50</span></div>
+        <div class="menu-item-desc">Rotating filling, baked in-house, served with a small side salad.</div>
+      </div>
+      <div class="menu-item reveal" data-category="bites">
+        <div class="menu-item-top"><span class="menu-item-name">Bagel &amp; Cream Cheese</span><span class="menu-item-price">$5.25</span></div>
+        <div class="menu-item-desc">Toasted, whipped cream cheese, your choice of a few simple toppings.</div>
+      </div>
+    </div>
+
+    <p class="menu-note">Menu and prices shown are illustrative — swap in Cafe Ambrosia's actual current lineup before this goes live.</p>
+  </div>
+</section>
+
+<!-- =====================================================================
+     VISIT SECTION
+     Hours table + phone/address on the left, embedded Google Map on
+     the right. Dark background to visually break up the page.
+     ===================================================================== -->
+<section class="visit" id="visit">
+  <div class="wrap visit-grid">
+    <div>
+      <span class="section-label">Hours &amp; Location</span>
+      <h2 class="section-title">Come sit by the window</h2>
+
+      <table class="hours-table">
+        <tr><td>Monday</td><td>7:00 AM – 7:00 PM</td></tr>
+        <tr><td>Tuesday</td><td>7:00 AM – 7:00 PM</td></tr>
+        <tr><td>Wednesday</td><td>7:00 AM – 7:00 PM</td></tr>
+        <tr><td>Thursday</td><td>7:00 AM – 7:00 PM</td></tr>
+        <tr><td>Friday</td><td>7:00 AM – 7:00 PM</td></tr>
+        <tr><td>Saturday</td><td>8:00 AM – 7:00 PM</td></tr>
+        <tr><td>Sunday</td><td>8:00 AM – 7:00 PM</td></tr>
+      </table>
+
+      <div class="contact-block">
+        <a href="tel:+13479154128">(347) 915-4128</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=465+W+23rd+St+New+York+NY+10011" target="_blank" rel="noopener">465 W 23rd St, New York, NY 10011</a>
+      </div>
+    </div>
+
+    <!-- Embedded, no-API-key Google Maps iframe pointed at the cafe's address -->
+    <div class="map-frame">
+      <iframe
+        title="Cafe Ambrosia location map"
+        src="https://www.google.com/maps?q=465+W+23rd+St,+New+York,+NY+10011&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     INSTAGRAM SECTION
+     Follow link (points to the cafe's real Instagram) + a placeholder
+     photo grid. Swap the four gradient tiles for real photos later.
+     ===================================================================== -->
+<section class="insta">
+  <div class="wrap">
+    <div class="insta-head">
+      <div>
+        <span class="section-label">On Instagram</span>
+        <h2 class="section-title" style="margin-bottom:0;">@cafeambrosianewyork</h2>
+      </div>
+      <a class="insta-follow" href="https://www.instagram.com/cafeambrosianewyork/" target="_blank" rel="noopener">Follow along →</a>
+    </div>
+
+    <div class="insta-grid">
+      <div class="insta-tile">latte art photo</div>
+      <div class="insta-tile">window-light interior</div>
+      <div class="insta-tile">fresh pastry case</div>
+      <div class="insta-tile">cardamom bun close-up</div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     CONTACT / PRIVATE EVENTS SECTION
+     Left: copy about hosting small events. Right: an inquiry form.
+     The form's submit behavior (prevent reload + show confirmation)
+     is handled entirely in script.js — see setupEventsForm() there.
+     ===================================================================== -->
+<section class="contact" id="events">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <span class="section-label">Private Events</span>
+      <h2 class="section-title">Host something small here</h2>
+      <p>We've hosted baby showers, birthday mornings, and small work meetups in the back of the room. If you're picturing something intimate rather than a full buyout, we're happy to talk it through.</p>
+      <ul class="events-list">
+        <li>Seats up to 20 for a seated gathering</li>
+        <li>Coffee &amp; pastry packages available</li>
+        <li>Mornings and early afternoons work best</li>
+      </ul>
+    </div>
+
+    <form class="cafe-form" id="cafeForm">
+      <div class="form-row">
+        <div>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label for="date">Preferred date</label>
+          <input type="date" id="date" name="date">
+        </div>
+        <div>
+          <label for="guests">Party size</label>
+          <input type="number" id="guests" name="guests" min="1" max="20" placeholder="e.g. 12">
+        </div>
+      </div>
+      <div>
+        <label for="message">Tell us about it</label>
+        <textarea id="message" name="message" placeholder="What's the occasion?"></textarea>
+      </div>
+      <button type="submit" class="btn btn-solid form-submit">Send inquiry</button>
+      <div class="form-status" id="formStatus">Thanks — this note is queued to reach the counter shortly.</div>
+    </form>
+  </div>
+</section>
+
+<!-- =====================================================================
+     FOOTER
+     ===================================================================== -->
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; width:100%;">
+    <span class="foot-mark">Cafe Ambrosia, Chelsea</span>
+    <span>465 W 23rd St, New York, NY 10011 · (347) 915-4128</span>
+  </div>
+</footer>
+
+<!-- All interactive behavior (menu filter, scroll animations, form handler) lives in script.js -->
+<script src="script.js"></script>
+
+</body>
+</html>
